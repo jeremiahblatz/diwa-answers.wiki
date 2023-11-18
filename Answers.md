@@ -31,7 +31,7 @@ The structure of this list follows the testing framework in [@tprynn's web metho
     * Non-admins can post on admin only thread
     * Can edit other users' profiles/passwords - browse to /?page=editprofile&id=XXXX where XXXX is the id of another user. (These pages are only linked for the admin user.)
     * Can change your user to an administrator - add "&is_admin=1" to POST request when saving your user profile.
-    * Authentication bypass in all of downloads section - unauthenticated users can view, download, or approve donwloads
+    * Authentication bypass in all of downloads section - unauthenticated users can delete and approve downloads
 
 * Business Logic Bypasses
     * Limit on the maximum size of uploaded files is sent with the request, and can be changed. 
@@ -47,6 +47,9 @@ The structure of this list follows the testing framework in [@tprynn's web metho
     * Stored XSS in comment bodies - filter only blocks `<script>`, instead e.g. use `<iframe src="" onload=alert(document.cookie)></iframe>`
     * Stored XSS via profile parameters (email, country)
     * Stored XSS via uploaded file description
+    * Reflected XSS in page parameter - `/?page="><i>Hi, there!</i><q b="`
+    * Reflected XSS in contact page - email parameter
+    * Reflected XSS in register page - email & username parameters
 
 * No CSRF protection - every function vulnerable 
 
@@ -58,4 +61,5 @@ The structure of this list follows the testing framework in [@tprynn's web metho
     * SQLi in ID parameter of edit post page - ?page=thread&id=3-1
 
 * File handling
-    * Local file inclusion / directory traversal in download - /download.php?file=/../../../../etc/passwd
+    * Local file inclusion in download - /download.php?file=/../../../../etc/passwd
+    * Local file inclusion in documentation - /?page=documentation&path=../../../../../
